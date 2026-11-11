@@ -121,31 +121,31 @@ if (isset($_GET['old'])) {
         <label for="fname">First Name</label>
         </br>
         <input type="text" name="fname" value="<?php if (isset($old->fname)) {
-                                                    echo $old->fname;
+                                                    echo htmlspecialchars((string) ($old->fname ?? ''), ENT_QUOTES, 'UTF-8');
                                                 }  ?>">
         <?php
         if (isset($errors->fname)) {
-            echo "<p style='color: red'> $errors->fname</p>";
+            echo "<p style='color: red'> " . htmlspecialchars((string) $errors->fname, ENT_QUOTES, 'UTF-8') . "</p>";
         }
         ?>
         <label for="lname">Last Name</label>
         </br>
         <input type="text" name="lname" value="<?php if (isset($old->lname)) {
-                                                    echo $old->lname;
+                                                    echo htmlspecialchars((string) ($old->lname ?? ''), ENT_QUOTES, 'UTF-8');
                                                 } ?>">
         <?php
         if (isset($errors->lname)) {
-            echo "<p style='color: red'> $errors->lname</p>";
+            echo "<p style='color: red'> " . htmlspecialchars((string) $errors->lname, ENT_QUOTES, 'UTF-8') . "</p>";
         }
         ?>
         <label for="address">Address</label>
         </br>
         <input type="text" name="address" value="<?php if (isset($old->address)) {
-                                                        echo $old->address;
+                                                        echo htmlspecialchars((string) ($old->address ?? ''), ENT_QUOTES, 'UTF-8');
                                                     }  ?>"></input>
         <?php
         if (isset($errors->address)) {
-            echo "<p style='color: red'> $errors->address</p>";
+            echo "<p style='color: red'> " . htmlspecialchars((string) $errors->address, ENT_QUOTES, 'UTF-8') . "</p>";
         }
         ?>
         <div class="flexGenderParent">
@@ -169,31 +169,31 @@ if (isset($_GET['old'])) {
         <label for="email">Email</label>
         </br>
         <input type="text" name="email" value="<?php if (isset($old->email)) {
-                                                    echo $old->email;
+                                                    echo htmlspecialchars((string) ($old->email ?? ''), ENT_QUOTES, 'UTF-8');
                                                 } ?>">
         <?php
         if (isset($errors->email)) {
-            echo "<p style='color: red'> $errors->email</p>";
+            echo "<p style='color: red'> " . htmlspecialchars((string) $errors->email, ENT_QUOTES, 'UTF-8') . "</p>";
         }
         ?>
         <label for="password">Password</label>
         </br>
         <input type="password" name="password" value="<?php if (isset($old->password)) {
-                                                            echo $old->password;
+                                                            echo '';
                                                         } ?>">
         <?php
         if (isset($errors->password)) {
-            echo "<p style='color: red'> $errors->password</p>";
+            echo "<p style='color: red'> " . htmlspecialchars((string) $errors->password, ENT_QUOTES, 'UTF-8') . "</p>";
         }
         ?>
         <label for="cpassword">Confirm Password</label>
         </br>
         <input type="password" name="cpassword" value="<?php if (isset($old->cpassword)) {
-                                                            echo $old->cpassword;
+                                                            echo '';
                                                         } ?>">
         <?php
         if (isset($errors->cpassword)) {
-            echo "<p style='color: red'> $errors->cpassword</p>";
+            echo "<p style='color: red'> " . htmlspecialchars((string) $errors->cpassword, ENT_QUOTES, 'UTF-8') . "</p>";
         }
         ?>
         <input type="submit" value="Submit">

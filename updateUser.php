@@ -1,5 +1,5 @@
 <?php
-$userID = $_GET['id'];
+$userID = (int) ($_GET['id'] ?? 0);
 try {
     //code...
     $fname = $_POST['fname'];
@@ -10,10 +10,9 @@ try {
     $password = $_POST['password'];
 
     $dbConnection = require 'dbConnection.php';
-    // $updateStm = "update `task4` set `fname`='$fname',`lname`=$lname,`address`=$address,`gender`=$gender,`email`=$email,`password`=$password where `ID` = $userID";
-    $updateStm = "update `task4` set `fname`= ?,`lname`=?,`address`=?,`gender`=?,`email`=?,`password`=? where `ID`=$userID";
+    $updateStm = "update `task4` set `fname`= ?,`lname`=?,`address`=?,`gender`=?,`email`=?,`password`=? where `ID`=?";
     $prepareStm = $db->prepare($updateStm);
-    $res = $prepareStm->execute([$fname, $lname, $address, $gender, $email, md5($password)]);
+    $res = $prepareStm->execute([$fname, $lname, $address, $gender, $email, password_hash($password, PASSWORD_DEFAULT), $userID]);
     header("Location: allusers.php");
 } catch (Exception $e) {
 

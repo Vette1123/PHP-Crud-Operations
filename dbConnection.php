@@ -1,11 +1,18 @@
 <?php
-$dsn = 'mysql:dbname=testing;host=localhost;port=3306;'; #port number
-$user = 'root';
-$password = 'Awad36148';
+// Credentials come from the environment, never from the repo.
+$dsn = getenv('DB_DSN') ?: 'mysql:dbname=testing;host=localhost;port=3306;';
+$user = getenv('DB_USER') ?: 'root';
+$password = getenv('DB_PASSWORD') ?: '';
+
+// Escape anything user-supplied before it goes into HTML.
+function e($value)
+{
+    return htmlspecialchars((string) $value, ENT_QUOTES, 'UTF-8');
+}
 
 try {
     //code...
-    $db = new PDO($dsn, $user, $password);
+    $db = new PDO($dsn, $user, $password, [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]);
     $table = "task4";
 
     $sql = "CREATE table IF NOT EXISTS $table(

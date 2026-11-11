@@ -1,11 +1,11 @@
 <?php
-$userID = $_GET['id'];
+$userID = (int) ($_GET['id'] ?? 0);
 try {
     //code...
     $dbConnection = require 'dbConnection.php';
-    $selectStm = "select * from `task4` where `ID` = $userID";
+    $selectStm = "select * from `task4` where `ID` = ?";
     $updateStm = $db->prepare($selectStm);
-    $res = $updateStm->execute();
+    $res = $updateStm->execute([$userID]);
     $rows = $updateStm->fetchAll(PDO::FETCH_OBJ);
     // header("Location: allusers.php");
 } catch (Exception $e) {
@@ -124,16 +124,16 @@ try {
 </head>
 
 <body>
-    <form method="post" action=<?php echo "updateUser?id=" . $rows[0]->ID; ?>>
+    <form method="post" action="updateUser.php?id=<?php echo (int) $rows[0]->ID; ?>">
         <label for="fname">First Name</label>
         </br>
-        <input type="text" name="fname" value="<?php echo $rows[0]->fname ?>">
+        <input type="text" name="fname" value="<?php echo e($rows[0]->fname) ?>">
         <label for="lname">Last Name</label>
         </br>
-        <input type="text" name="lname" value="<?php echo $rows[0]->lname ?>">
+        <input type="text" name="lname" value="<?php echo e($rows[0]->lname) ?>">
         <label for="address">Address</label>
         </br>
-        <input type="text" name="address" value="<?php echo $rows[0]->address ?>"></input>
+        <input type="text" name="address" value="<?php echo e($rows[0]->address) ?>"></input>
         <div class="flexGenderParent">
             <div>
                 <label for="gender">Gender: </label>
@@ -151,10 +151,10 @@ try {
         </div>
         <label for="email">Email</label>
 
-        <input type="text" name="email" value="<?php echo $rows[0]->email ?>">
+        <input type="text" name="email" value="<?php echo e($rows[0]->email) ?>">
         <label for="password">Password</label>
         </br>
-        <input type="password" name="password" value="<?php echo $rows[0]->password ?>">
+        <input type="password" name="password" required minlength="8">
         <input type="submit" value="Submit">
         <input type="reset" value="Reset">
     </form>

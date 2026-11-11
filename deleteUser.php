@@ -1,5 +1,5 @@
 <?php
-$userID = $_GET['id'];
+$userID = (int) ($_GET['id'] ?? 0);
 try {
     //code...
     $dbConnection = require 'dbConnection.php';

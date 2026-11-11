@@ -8,13 +8,13 @@ try {
     $rows = $stmt->fetchAll(PDO::FETCH_OBJ);
 
     echo "<table border='2px'> <th>ID</th>
-                <th>First Name</th>  <th>Last Name</th>  <th>Address</th>   <th>Gender</th>  <th>Email</th> <th>Password</th> <th>View</th> <th>Edit</th> <th>Delete</th>";
+                <th>First Name</th>  <th>Last Name</th>  <th>Address</th>   <th>Gender</th>  <th>Email</th> <th>View</th> <th>Edit</th> <th>Delete</th>";
 
     foreach ($rows as $r) {
-        echo "<tr> <td>$r->ID</td>  <td>$r->fname</td> <td>$r->lname</td> <td>$r->address</td> <td>$r->gender</td> <td>$r->email</td> <td>$r->password</td> ";
-        echo "<td> <a href='viewUser.php?id={$r->ID}'> View</a> </td>
-                <td> <a href='edit.php?id={$r->ID}'> Edit</a> </td>
-                <td> <a href='deleteUser.php?id={$r->ID}'> Delete</a> </td>";
+        echo "<tr> <td>" . (int) $r->ID . "</td> <td>" . e($r->fname) . "</td> <td>" . e($r->lname) . "</td> <td>" . e($r->address) . "</td> <td>" . e($r->gender) . "</td> <td>" . e($r->email) . "</td> ";
+        echo "<td> <a href='viewUser.php?id=" . (int) $r->ID . "'> View</a> </td>
+                <td> <a href='edit.php?id=" . (int) $r->ID . "'> Edit</a> </td>
+                <td> <a href='deleteUser.php?id=" . (int) $r->ID . "'> Delete</a> </td>";
         echo "</tr>";
     }
     echo "</table>";

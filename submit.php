@@ -60,13 +60,11 @@ if (empty($_POST['email']) or $_POST['email'] == '') {
 if (empty($_POST['password']) or $_POST['password'] == '' or strlen($_POST['password']) < 8) {
     $errors['password'] = 'Please enter a correct password';
 } else {
-    $olddata['password'] = test_input($_POST['password']);
 }
 //confirm password validation
 if (empty($_POST['cpassword']) or $_POST['cpassword'] == '' or $_POST['cpassword'] != $_POST['password']) {
     $errors['cpassword'] = 'Please enter your password again';
 } else {
-    $olddata['cpassword'] = test_input($_POST['cpassword']);
 }
 //functions 
 function validateEmail($email)
@@ -106,7 +104,7 @@ if (count($errors) > 0) {
     $address = $_POST['address'];
     $gender = $_POST['gender'];
     $email = $_POST['email'];
-    $password = md5($_POST['password']);
+    $password = password_hash($_POST['password'], PASSWORD_DEFAULT);
 
 
     $insert_query = $db->prepare($insert_query);

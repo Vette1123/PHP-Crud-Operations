@@ -1,11 +1,11 @@
 <?php
 try {
     //db connection
-    $userID = $_GET['id'];
+    $userID = (int) ($_GET['id'] ?? 0);
     $dbConnection = require 'dbConnection.php';
-    $select_query = "select * from `task4` where `ID` = $userID ";
+    $select_query = "select * from `task4` where `ID` = ?";
     $stmt = $db->prepare($select_query);
-    $res = $stmt->execute();
+    $res = $stmt->execute([$userID]);
     // var_dump($res);
     $rows = $stmt->fetchAll(PDO::FETCH_OBJ);
 } catch (Exception $e) {
@@ -68,10 +68,10 @@ try {
 
     <div class="card">
         <img src="https://images.unsplash.com/photo-1649239085201-5a6d724fd6af?ixlib=rb-1.2.1&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1170&q=80" alt="John" style="width:100%">
-        <h1><?php echo $rows[0]->fname . " " . $rows[0]->lname ?></h1>
-        <p class="title"><?php echo $rows[0]->address ?></p>
-        <p class="title"><?php echo $rows[0]->gender ?></p>
-        <p><?php echo $rows[0]->email ?></p>
+        <h1><?php echo e($rows[0]->fname . " " . $rows[0]->lname) ?></h1>
+        <p class="title"><?php echo e($rows[0]->address) ?></p>
+        <p class="title"><?php echo e($rows[0]->gender) ?></p>
+        <p><?php echo e($rows[0]->email) ?></p>
         <div style="margin: 24px 0;">
             <a href="#"><i class="fa fa-dribbble"></i></a>
             <a href="#"><i class="fa fa-twitter"></i></a>
